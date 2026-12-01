@@ -157,7 +157,7 @@ invoiceSchema.pre('validate', function (next) {
             //calculate amount for each line item 
             const lineAmount = item.quantity * item.unitPrice;
             item.amount = Math.round(lineAmount * 100) / 100;
-            calculateSubtotal += item.amount;
+            calculatedSubtotal += item.amount;
 
 
             //calculate tax for this line item 
@@ -166,13 +166,13 @@ invoiceSchema.pre('validate', function (next) {
         });
 
 
-        thissubtotal = Math.round(calculatedSubtotal * 100) / 100;
-        this.taxTotal = Math.round(calculatedSubtotal * 100) / 100;
+        this.subtotal = Math.round(calculatedSubtotal * 100) / 100;
+        this.taxTotal = Math.round(calculatedTaxTotal * 100) / 100;
         this.total = Math.round((this.subtotal + this.taxTotal) *
             100) / 100;
     }
     next();
 
 });
-constInvoice = mongoose.model('Invoice', invoiceSchema);
+const Invoice = mongoose.model('Invoice', invoiceSchema);
 export default Invoice;
