@@ -146,7 +146,7 @@ const invoiceSchema = new mongoose.Schema(
 );
 
 //Automatically calculte subtotal ,TVA,and total BEFORE validating and saving 
-invoiceSchema.pre('validate', function (next) {
+invoiceSchema.pre('validate', function () {
     if (this.items && this.items.length > 0) {
         //المجموع قبل الضريبة
         let calculatedSubtotal = 0;
@@ -171,7 +171,7 @@ invoiceSchema.pre('validate', function (next) {
         this.total = Math.round((this.subtotal + this.taxTotal) *
             100) / 100;
     }
-    next();
+
 
 });
 const Invoice = mongoose.model('Invoice', invoiceSchema);

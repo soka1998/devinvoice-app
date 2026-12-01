@@ -3,7 +3,7 @@ import dotenv from 'dotenv';
 import cors from 'cors';
 import morgan from 'morgan';
 import { connectDB } from './config/db.js';
-
+import invoiceRoutes from './routes/invoiceRoutes.js';
 
 dotenv.config();
 
@@ -13,6 +13,7 @@ app.use(express.json());
 app.use(cors());
 app.use(morgan('dev'));
 
+
 app.get('/api/health', (req, res) => {
     res.json({
         status: 'success',
@@ -20,6 +21,9 @@ app.get('/api/health', (req, res) => {
         timestamp: new Date()
     });
 });
+
+// Invoice routes
+app.use('/api/invoices', invoiceRoutes);
     
 const PORT = process.env.PORT || 5000;
 
