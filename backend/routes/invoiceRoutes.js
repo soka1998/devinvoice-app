@@ -1,10 +1,12 @@
 import express from 'express';
 
-import { createInvoice } from '../controllers/invoiceController.js';
+import { getInvoices, createInvoice } from '../controllers/invoiceController.js';
 
 
 
 const router = express.Router();
+
+router.get('/', getInvoices);
 
 router.post('/', createInvoice);
 

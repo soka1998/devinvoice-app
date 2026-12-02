@@ -1,20 +1,34 @@
 import Invoice from '../models/Invoice.js';
 
 // Get all invoices (with optional status/currency filter)
-//export const getInvoices = async (req, res) => {
-    //try {
-    //    const { status, currency } = req.query;
-     //   const filter = {};
+export const getInvoices = async (req, res) => {
+    try {
+        //
+        const { status, currency } = req.query;
+        //
+        const filter = {};
+        if (status) filter.status = status;
+        if (currency) filter.currency = currency;
 
-       // if (status) filter.status = status;
-       // if (currency) filter.currency = currency;
+        // 3. نجبدو الفواتير من MongoDB مرتبين من الأحدث للأقدم
+        const invoices = await Invoice.find(filter).sort({
+            createdAt: -1
+        });
+        //
+        res.json({
+            success: true,
+            count: invoices.length,
+            data: invoices,
+        });
 
-       // const invoices = await Invoice.find(filter);
-       // res.status(200).json({ success: true, data: invoices });
-   // } catch (error) {
-     //   res.status(400).json({ success: false, message: error.message });
-    //}
-//};
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message,
+        });
+    }
+};
 
 // POST create a new invoice and save it 
 export const createInvoice = async (req, res) => {
