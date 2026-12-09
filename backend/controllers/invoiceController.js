@@ -30,6 +30,52 @@ export const getInvoices = async (req, res) => {
     }
 };
 
+//markInvoicePaid 
+export const markInvoicePaid = async (req, res) => {
+    try {
+        console.log(' Postman sent:', req.body);
+        // Get the invoice ID from the request parameters or give 
+        const { paymentMethod } = req.body || {};
+        console.log('From Postman:', paymentMethod);
+        //
+        const invoice = await Invoice.findByIdAndUpdate(
+            req.params.id,
+            {
+                status: 'paid',
+                paidAt: new Date(),
+                paymentMethod: paymentMethod || 'Virement Bancaire',
+
+            },
+            { new: true }  // if true, return the modified document rather than the original. defaults to false (changed in 4.0)
+        );
+
+        //if not invoice with this id is found 
+        if (!invoice) {
+            return res.status(404).json({
+                success: false,
+                message: "Invoice not found",
+
+            });
+        }
+        console.log('Saved payment method :', invoice.paymentMethod);
+
+        // return the updated invoice
+        res.json({
+            success: true,
+            data: invoice,
+        });
+
+    } catch (error) {
+        // Handle errors 
+        res.status(400).json({
+            success: false,
+            message: error.message,
+        });
+
+    }
+};
+
+
 // POST create a new invoice and save it 
 export const createInvoice = async (req, res) => {
     try {

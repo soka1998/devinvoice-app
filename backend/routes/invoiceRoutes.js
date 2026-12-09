@@ -1,6 +1,10 @@
 import express from 'express';
 
-import { getInvoices, createInvoice } from '../controllers/invoiceController.js';
+import {
+    getInvoices,
+    createInvoice,
+    markInvoicePaid,
+} from '../controllers/invoiceController.js';
 
 
 
@@ -10,6 +14,7 @@ router.get('/', getInvoices);
 
 router.post('/', createInvoice);
 
-export default router;
+router.patch('/:id/pay', markInvoicePaid);
 
+export default router;
 
