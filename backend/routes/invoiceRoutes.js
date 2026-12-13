@@ -4,6 +4,7 @@ import {
     getInvoices,
     createInvoice,
     markInvoicePaid,
+    deleteInvoice,
 } from '../controllers/invoiceController.js';
 
 
@@ -15,6 +16,8 @@ router.get('/', getInvoices);
 router.post('/', createInvoice);
 
 router.patch('/:id/pay', markInvoicePaid);
+
+router.delete('/:id', deleteInvoice);
 
 export default router;
 

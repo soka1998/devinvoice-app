@@ -30,26 +30,31 @@ export const getInvoices = async (req, res) => {
     }
 };
 
-//markInvoicePaid 
+//markInvoicePaid : Mark an existing invoice as paid
 export const markInvoicePaid = async (req, res) => {
     try {
+
+        // Check the data received from Postman
         console.log(' Postman sent:', req.body);
-        // Get the invoice ID from the request parameters or give 
+
+        // Extract payment method from request body
         const { paymentMethod } = req.body || {};
+
         console.log('From Postman:', paymentMethod);
-        //
+
+        // Find invoice by ID and update its payment details
         const invoice = await Invoice.findByIdAndUpdate(
             req.params.id,
             {
                 status: 'paid',
-                paidAt: new Date(),
-                paymentMethod: paymentMethod || 'Virement Bancaire',
+                paidAt: new Date(), // Save current payment date
+                paymentMethod: paymentMethod || 'Virement Bancaire', // Use default if not provided
 
             },
-            { new: true }  // if true, return the modified document rather than the original. defaults to false (changed in 4.0)
+            { new: true }  // Return the updated invoice
         );
 
-        //if not invoice with this id is found 
+        // Check if the invoice exists
         if (!invoice) {
             return res.status(404).json({
                 success: false,
@@ -57,6 +62,7 @@ export const markInvoicePaid = async (req, res) => {
 
             });
         }
+        // Display the saved payment method
         console.log('Saved payment method :', invoice.paymentMethod);
 
         // return the updated invoice
@@ -72,6 +78,37 @@ export const markInvoicePaid = async (req, res) => {
             message: error.message,
         });
 
+    }
+};
+
+// delete an INVOICE by ID 
+export const deleteInvoice = async (req, res) => {
+    try {
+        //Search for the invoice by ID and delete it from MONGODB
+        const invoice = await
+            Invoice.findByIdAndDelete(req.params.id);
+
+        //If no invoice is found with this ID 
+        if (!invoice) {
+            return
+            res.status(404).json({
+                success: false,
+                message: 'Invoice NOT FOUND',
+            });
+        }
+
+        //Return confirmation message 
+        res.json({
+            success: true,
+            message: " INVOICE DELETED SUCCESSFULLY",
+        });
+
+    } catch (error) {
+        // Handle errors 
+        res.status(400).json({
+            success: false,
+            message: error.message,
+        });
     }
 };
 
