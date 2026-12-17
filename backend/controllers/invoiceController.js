@@ -86,12 +86,12 @@ export const deleteInvoice = async (req, res) => {
     try {
         //Search for the invoice by ID and delete it from MONGODB
         const invoice = await
+            //Invoice => model
             Invoice.findByIdAndDelete(req.params.id);
 
         //If no invoice is found with this ID 
         if (!invoice) {
-            return
-            res.status(404).json({
+            return res.status(404).json({
                 success: false,
                 message: 'Invoice NOT FOUND',
             });
@@ -112,6 +112,35 @@ export const deleteInvoice = async (req, res) => {
     }
 };
 
+// GET PUBLIC INVOICE FOR CLIENT PORTAL USING portalToken 
+
+export const getPublicPortalInvoice = async (req, res) => {
+    try {
+        //Serach in MOongoDB using the portalToken from URL params 
+
+        const invoice = await Invoice.findOne({
+            portalToken: req.params.portalToken,
+        });
+        //If token doesnt match any invoice 
+        if (!invoice) {
+            return res.status(404).json({
+                success: false,
+                message: 'Invoice link is invalid or expired',
+            });
+        }
+        //Return the invoice details to the client portal
+        res.json({
+            success: true,
+            data: invoice,
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            messgae: error.message,
+        });
+    }
+
+};
 
 // POST create a new invoice and save it 
 export const createInvoice = async (req, res) => {
